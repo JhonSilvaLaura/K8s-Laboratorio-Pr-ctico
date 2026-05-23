@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jhonsilva-api-deployment
+  namespace: jhonsilva-api-ns
+  labels:
+    app: jhonsilva-api
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jhonsilva-api
+  template:
+    metadata:
+      labels:
+        app: jhonsilva-api
+    spec:
+      containers:
+        - name: jhonsilva-api
+          image: jhonbrayansilvalaura/jhonsilva-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_ENV
+                  name: jhonsilva-api-config
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_VERSION
+                  name: jhonsilva-api-config
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_PORT
+                  name: jhonsilva-api-config
+
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: jhonsilva-api-secret
+            - name: SECRET_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: jhonsilva-api-secret

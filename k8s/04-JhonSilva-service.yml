@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jhonsilva-api-service
+  namespace: jhonsilva-api-ns
+  labels:
+    app: jhonsilva-api
+spec:
+  selector:
+    app: jhonsilva-api
+  type: NodePort
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8085
+      nodePort: 30080
